@@ -1,4 +1,4 @@
-#define AppVersion "0.6.0"
+#define AppVersion "0.6.1"
 
 [Setup]
 AppId={{74C299A7-7C09-4416-A633-9CEF9EED5F71}
@@ -63,7 +63,7 @@ begin
     Previous := 'PrintScreen';
   ShortcutPage := CreateInputQueryPage(wpSelectDir, 'Capture shortcut',
     'Choose the shortcut that opens QuickFrame.',
-    'Enter PrintScreen or a combination such as Ctrl+Shift+F9. ' +
+    'Enter Numpad2, PrintScreen, or a combination such as Ctrl+Shift+F9. ' +
     'The next page controls startup and the Windows Print Screen binding.');
   ShortcutPage.Add('Shortcut', False);
   ShortcutPage.Values[0] := ExpandConstant('{param:HOTKEY|' + Previous + '}');
@@ -100,7 +100,7 @@ var
   Key: String;
   ExitCode: Integer;
 begin
-  Result := 'Enter PrintScreen or a shortcut such as Ctrl+Shift+F9. Windows reserves F12.';
+  Result := 'Enter Numpad2, PrintScreen, or a shortcut such as Ctrl+Shift+F9. Windows reserves F12.';
   Key := SavedHotkey('');
   if (Key = '') or (Length(Key) > 64) or (Pos('"', Key) > 0) then
     Exit;

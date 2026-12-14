@@ -7,7 +7,7 @@ use windows_sys::Win32::System::Registry::{
     HKEY_CURRENT_USER, REG_DWORD, RRF_RT_REG_DWORD, RegGetValueW, RegSetKeyValueW,
 };
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
-    MOD_ALT, MOD_CONTROL, MOD_NOREPEAT, MOD_SHIFT, VK_F1, VK_SNAPSHOT,
+    MOD_ALT, MOD_CONTROL, MOD_NOREPEAT, MOD_SHIFT, VK_F1, VK_NUMPAD0, VK_NUMPAD9, VK_SNAPSHOT,
 };
 use windows_sys::core::{PCWSTR, w};
 
@@ -95,7 +95,7 @@ pub struct Hotkey {
 
 impl Hotkey {
     pub fn parse(value: &str) -> Result<Self, &'static str> {
-        let invalid = "Use a shortcut like Ctrl+Alt+S, Ctrl+Shift+F9, or PrintScreen.";
+        let invalid = "Use a shortcut like Ctrl+Alt+S, Ctrl+Shift+F9, Numpad2, or PrintScreen.";
         let mut parts = value.split('+').map(str::trim);
         let key = parts.next_back().ok_or(invalid)?.to_ascii_uppercase();
         let mut modifiers = 0;
@@ -113,6 +113,9 @@ impl Hotkey {
         }
         let key = match key.as_bytes() {
             b"PRINTSCREEN" | b"PRTSC" | b"PRTSCN" => u32::from(VK_SNAPSHOT),
+            [b'N', b'U', b'M', b'P', b'A', b'D', digit] if digit.is_ascii_digit() => {
+                u32::from(VK_NUMPAD0) + u32::from(digit - b'0')
+            }
             [key] if key.is_ascii_alphanumeric() => u32::from(*key),
             [b'F', ..] => {
                 let number = key[1..].parse::<u32>().map_err(|_| invalid)?;
@@ -123,7 +126,8 @@ impl Hotkey {
             }
             _ => return Err(invalid),
         };
-        if modifiers == 0 && key != u32::from(VK_SNAPSHOT) {
+        let keypad_digit = (u32::from(VK_NUMPAD0)..=u32::from(VK_NUMPAD9)).contains(&key);
+        if modifiers == 0 && key != u32::from(VK_SNAPSHOT) && !keypad_digit {
             return Err("Add Ctrl, Alt, or Shift to avoid intercepting normal typing.");
         }
         Ok(Self {

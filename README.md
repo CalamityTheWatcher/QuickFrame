@@ -6,7 +6,7 @@ QuickFrame is a portable Windows 11 screenshot utility written in Rust. It captu
 
 Download **QuickFrame-Setup.exe** from [GitHub Releases](https://github.com/CalamityTheWatcher/QuickFrame/releases/latest) and run it. Setup installs for your Windows account.
 
-- Enter **PrintScreen** or a shortcut such as **Ctrl+Shift+F9**.
+- Enter **PrintScreen**, a keypad key such as **Numpad2** (with Num Lock on), or a shortcut such as **Ctrl+Shift+F9**.
 - Select **Start QuickFrame when I sign in** to launch it in the notification area automatically.
 - Select **Use QuickFrame for the Windows Print Screen shortcut** to have it open on Print Screen, including alongside a custom shortcut. Setup changes your Windows Print Screen preference and restores the previous preference on uninstall. Windows still handles **Win+Shift+S**.
 
