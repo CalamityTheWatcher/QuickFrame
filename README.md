@@ -4,7 +4,7 @@ QuickFrame is a portable Windows 11 screenshot utility written in Rust. It captu
 
 ## Install on Windows 11
 
-Download **QuickFrame-Setup.exe** from [GitHub Releases](https://github.com/CalamityTheWatcher/QuickFrame/releases/latest) and run it. Setup installs for your Windows account.
+Download the versioned **QuickFrame-Setup** executable from [GitHub Releases](https://github.com/CalamityTheWatcher/QuickFrame/releases/latest) and run it. Setup installs for your Windows account.
 
 - Enter **PrintScreen**, a keypad key such as **Numpad2** (with Num Lock on), or a shortcut such as **Ctrl+Shift+F9**.
 - Select **Start QuickFrame when I sign in** to launch it in the notification area automatically.
@@ -67,6 +67,6 @@ The tray process used about 11.4 MiB of resident memory before the first capture
 
 From this directory, use a Windows Rust toolchain with its linker available and run `cargo build --locked --release`. Cargo writes the executable to `target\release\quickframe.exe`.
 
-To build the x64 installer, use [Inno Setup](https://jrsoftware.org/inno-setup) 6.7 or later and run `ISCC.exe installer\QuickFrame.iss` after building the Rust executable. The installer is written to `dist\QuickFrame-Setup.exe`.
+To build the x64 installer, use [Inno Setup](https://jrsoftware.org/inno-setup) 6.7 or later and run `ISCC.exe installer\QuickFrame.iss` after building the Rust executable. The installer is written to `dist` with its version in the filename.
 
 This build covers still capture with three masks, collage mode, and markup. OCR, autosave, and recording are future work. The benchmark measured individual rectangular captures on a single display.

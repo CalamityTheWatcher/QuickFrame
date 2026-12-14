@@ -1,9 +1,10 @@
-#define AppVersion "0.6.1"
+#define AppVersion "0.6.2"
 
 [Setup]
 AppId={{74C299A7-7C09-4416-A633-9CEF9EED5F71}
 AppName=QuickFrame
 AppVersion={#AppVersion}
+VersionInfoVersion={#AppVersion}
 AppPublisher=CalamityTheWatcher
 AppPublisherURL=https://github.com/CalamityTheWatcher/QuickFrame
 DefaultDirName={localappdata}\Programs\QuickFrame
@@ -15,7 +16,7 @@ ArchitecturesAllowed=x64compatible
 AppMutex=Local\QuickFrame.Tray
 UninstallDisplayIcon={app}\QuickFrame.exe
 OutputDir=..\dist
-OutputBaseFilename=QuickFrame-Setup
+OutputBaseFilename=QuickFrame-Setup-{#AppVersion}
 Compression=lzma2
 SolidCompression=yes
 

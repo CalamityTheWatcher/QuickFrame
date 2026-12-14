@@ -108,7 +108,7 @@ dependencies = [
 
 [[package]]
 name = "quickframe"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "png",
  "tiny-skia",
